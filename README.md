@@ -137,38 +137,12 @@ docker run -d \
 ```
 
 #### 4. Docker Compose Deployment (`docker-compose.yml`)
-For automated restarts, VPS orchestration, and persistent stacks:
+For automated restarts, VPS orchestration, and persistent stacks, use the included [`docker-compose.yml`](docker-compose.yml) and [`.env.example`](.env.example):
 
-```yaml
-version: '3.8'
-
-services:
-  web-research-mcp:
-    image: ghcr.io/shukoilab/web-research-mcp:latest
-    container_name: web-research-mcp
-    restart: unless-stopped
-    shm_size: 1gb
-    ports:
-      - "3000:3000"
-    environment:
-      # Network & Security
-      - HOST=0.0.0.0
-      - PORT=3000
-      - ALLOWED_HOSTS=*
-      - ALLOWED_ORIGINS=*
-      - MCP_API_KEY=sk-your-secret-api-key
-      # Browser Performance & Tuning
-      - BROWSER_TIMEOUT_MS=30000
-      - MAX_CONCURRENT_PAGES=5
-      - MAX_REQUESTS_BEFORE_RECYCLE=1000
-      - MAX_CONTENT_LENGTH=5242880
-      - NETWORK_IDLE_TIMEOUT_MS=5000
-      - SCROLL_DELAY_MS=500
-      - SCROLL_STEP_PX=1000
-      - SCROLL_SETTLE_TIMEOUT_MS=500
-      - MAX_SCROLL_STEPS=6
-      - SEARCH_WAIT_TIMEOUT_MS=10000
-      - READABILITY_CHAR_THRESHOLD=20
+```bash
+cp .env.example .env
+# Edit .env and set a strong MCP_API_KEY (and ALLOWED_HOSTS / ALLOWED_ORIGINS if needed)
+docker compose up -d
 ```
 
 - **MCP Endpoint:** `http://localhost:3000/mcp` (Streamable HTTP transport)

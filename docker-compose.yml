@@ -1,0 +1,23 @@
+services:
+  web-research-mcp:
+    image: ghcr.io/shukoilab/web-research-mcp:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web-research-mcp
+    restart: unless-stopped
+    shm_size: 1gb
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: ${HOST:-0.0.0.0}
+      PORT: ${PORT:-3000}
+      NODE_ENV: production
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      - chrome-profile:/root/.cache/mcp-web-research/chrome-profile
+
+volumes:
+  chrome-profile:

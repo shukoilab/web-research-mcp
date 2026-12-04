@@ -521,6 +521,12 @@ export const config: ShukoiConfig = createDefaultConfig({
       | 'staging'
       | 'production'
       | 'test',
+    logLevel: (process.env.LOG_LEVEL ||
+      (process.env.NODE_ENV === 'production' ? 'warn' : 'info')) as
+      | 'debug'
+      | 'info'
+      | 'warn'
+      | 'error',
   },
   security: {
     allowedHosts: webResearchConfig.allowedHosts,
